@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#E8457A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Rosa Choque">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rosa Choque — Agendamento Online</title>
+<meta name="description" content="Agende seu horário de manicure online. Rápido, fácil e sem precisar ligar.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html{overflow-x:hidden;-webkit-text-size-adjust:100%;height:100%}
+body{overflow-x:hidden;height:100%}
+:root{
+  --pink:#E8457A;--pink2:#FF6B9D;--pink-dark:#C02E60;
+  --pink-light:#FFF0F5;--pink-mid:#F9C8D8;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple:#534AB7;--purple-light:#EEEDFE;
+  --coral:#D85A30;--coral-light:#FAECE7;
+  --bg:#F7F5F2;--surface:#FFFFFF;--border:#E8E4DF;
+  --text:#1A1A1A;--text2:#6B6862;--text3:#9B9892;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* APP WRAPPER */
+.app{max-width:440px;margin:0 auto;min-height:100dvh;min-height:100vh;display:flex;flex-direction:column;background:var(--surface);box-shadow:0 0 40px rgba(0,0,0,.1);position:relative}
+
+/* HEADER */
+.studio-header{background:linear-gradient(135deg,var(--pink-dark),var(--pink));padding-top:max(28px,calc(28px + env(safe-area-inset-top)));color:#fff;padding:28px 20px 24px;text-align:center;position:relative;overflow:hidden}
+.studio-header::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fff' fill-opacity='0.05'%3E%3Cpath d='M20 20c0-5.5-4.5-10-10-10s-10 4.5-10 10 4.5 10 10 10 10-4.5 10-10zm10 0c0-5.5-4.5-10-10-10s-10 4.5-10 10 4.5 10 10 10 10-4.5 10-10z'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.studio-av{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.25);border:3px solid rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 12px;position:relative;z-index:1}
+.studio-brand{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;opacity:.75;margin-bottom:4px;position:relative;z-index:1}
+.studio-name{font-size:22px;font-weight:800;margin-bottom:4px;position:relative;z-index:1}
+.studio-pro-name{font-size:13px;opacity:.85;margin-bottom:12px;position:relative;z-index:1}
+.studio-badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.hbadge{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:4px 11px;font-size:11px;font-weight:600;display:flex;align-items:center;gap:4px}
+
+/* NO DATA STATE */
+
+
+/* NAV */
+.nav-bottom{display:flex;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0}.nav-bottom::after{content:"";display:block;height:env(safe-area-inset-bottom);background:var(--surface)}
+.nav-tab{flex:1;padding:12px 4px 12px;min-height:56px;text-align:center;cursor:pointer;font-size:11px;color:var(--text2);border:none;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;border-bottom:2px solid transparent;font-weight:500;transition:color .15s}
+.nav-tab i{font-size:22px}
+.nav-tab.active{color:var(--pink);border-bottom-color:var(--pink)}
+.nav-tab .nav-badge{background:var(--pink);color:#fff;font-size:9px;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:absolute;top:-2px;right:-4px}
+
+.content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg)}
+.section{display:none;padding:16px 16px calc(16px + env(safe-area-inset-bottom));min-height:100%}
+.section.active{display:block}
+
+/* STEPS */
+.step{display:none}.step.active{display:block}
+.step-progress{display:flex;gap:4px;margin-bottom:20px}
+.step-dot{flex:1;height:4px;border-radius:2px;background:var(--border);transition:background .3s}
+.step-dot.done{background:var(--pink)}
+.step-dot.active{background:var(--pink2)}
+.step-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.step-title{font-size:16px;font-weight:700}
+.step-sub{font-size:13px;color:var(--text2);margin-bottom:16px}
+.btn-back{background:none;border:none;cursor:pointer;color:var(--text2);font-size:14px;padding:10px 0;display:flex;align-items:center;gap:4px;margin-bottom:8px;font-weight:500;min-height:44px}
+.btn-back:hover{color:var(--pink)}
+
+/* SERVICE CARDS */
+.svc-grid{display:flex;flex-direction:column;gap:10px}
+.svc-card{background:var(--surface);border:2px solid var(--border);border-radius:16px;padding:16px;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:14px;min-height:76px;-webkit-user-select:none;user-select:none}
+.svc-card:hover{border-color:var(--pink-mid);background:var(--pink-light)}.svc-card:active{border-color:var(--pink);background:var(--pink-light);transform:scale(.98)}
+.svc-card.selected{border-color:var(--pink);background:var(--pink-light)}
+.svc-card-icon{width:52px;height:52px;border-radius:14px;background:var(--pink-light);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;transition:background .15s}
+.svc-card.selected .svc-card-icon{background:#fff}
+.svc-card-body{flex:1;min-width:0}
+.svc-card-name{font-size:15px;font-weight:700;margin-bottom:2px}
+.svc-card-dur{font-size:12px;color:var(--text2);display:flex;align-items:center;gap:4px}
+.svc-card-desc{font-size:12px;color:var(--text3);margin-top:3px}
+.svc-card-price{font-size:18px;font-weight:800;color:var(--pink);flex-shrink:0}
+.svc-check{width:24px;height:24px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s}
+.svc-card.selected .svc-check{background:var(--pink);border-color:var(--pink);color:#fff}
+
+/* CALENDAR */
+.cal-wrap{background:var(--surface);border-radius:16px;padding:16px;border:1px solid var(--border);margin-bottom:14px}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-month-label{font-size:15px;font-weight:700}
+.cal-btn{width:34px;height:34px;border-radius:10px;border:1px solid var(--border);background:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text2)}
+.cal-btn:hover{border-color:var(--pink);color:var(--pink)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal-day-hdr{font-size:10px;color:var(--text3);padding:4px 2px;font-weight:600}
+.cal-day{font-size:13px;padding:10px 3px;border-radius:10px;cursor:pointer;font-weight:500;position:relative;transition:background .15s;min-height:40px;display:flex;align-items:center;justify-content:center}
+.cal-day:hover:not(.disabled):not(.selected){background:var(--pink-light);color:var(--pink)}
+.cal-day.selected{background:var(--pink);color:#fff;font-weight:700}
+.cal-day.today:not(.selected){font-weight:700;color:var(--pink);border:1px solid var(--pink)}
+.cal-day.disabled{color:var(--text3);opacity:.35;cursor:not-allowed}
+.cal-day.busy::after{content:'';width:4px;height:4px;background:var(--amber);border-radius:50%;position:absolute;bottom:3px;left:50%;transform:translateX(-50%)}
+.cal-day.selected.busy::after{background:#fff}
+.cal-legend{display:flex;align-items:center;gap:16px;margin-top:10px;font-size:11px;color:var(--text2)}
+.cal-legend span{display:flex;align-items:center;gap:5px}
+.cal-legend .dot{width:6px;height:6px;border-radius:50%}
+
+/* TIMES */
+.time-section-label{font-size:12px;font-weight:700;color:var(--text2);margin:14px 0 8px;text-transform:uppercase;letter-spacing:.5px}
+.time-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.time-btn{padding:14px 6px;min-height:44px;text-align:center;border:2px solid var(--border);border-radius:12px;background:var(--surface);cursor:pointer;font-size:13px;font-weight:600;transition:all .15s}
+.time-btn:hover:not(.taken){border-color:var(--pink);color:var(--pink);background:var(--pink-light)}.time-btn:active:not(.taken){transform:scale(.96)}
+.time-btn.selected{background:var(--pink);color:#fff;border-color:var(--pink)}
+.time-btn.taken{opacity:.35;cursor:not-allowed;background:var(--bg);text-decoration:line-through;font-weight:400}
+.no-times{text-align:center;padding:30px 20px;color:var(--text3);background:var(--surface);border-radius:14px;border:1px solid var(--border)}
+.no-times i{font-size:32px;display:block;margin-bottom:10px;color:var(--text3)}
+
+/* FORM INPUTS */
+.form-field{margin-bottom:14px}
+.form-label{font-size:12px;font-weight:700;color:var(--text2);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.3px}
+.form-input{width:100%;padding:13px 16px;border:2px solid var(--border);border-radius:12px;font-size:16px;color:var(--text);background:var(--surface);outline:none;transition:border-color .15s;font-family:inherit}
+.form-input:focus{border-color:var(--pink)}
+.form-input::placeholder{color:var(--text3)}
+
+/* SUMMARY CARD */
+.summary-card{background:var(--surface);border-radius:16px;border:2px solid var(--border);overflow:hidden;margin-bottom:14px}
+.summary-header{background:linear-gradient(135deg,var(--pink-dark),var(--pink));padding:16px;color:#fff;display:flex;align-items:center;gap:10px}
+.summary-header i{font-size:22px}
+.summary-header-title{font-size:14px;font-weight:700}
+.summary-row{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border);font-size:14px}
+.summary-row:last-child{border-bottom:none}
+.summary-label{color:var(--text2)}
+.summary-val{font-weight:700}
+.summary-total-row{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--pink-light);font-size:15px;font-weight:700}
+.summary-total-price{font-size:22px;font-weight:800;color:var(--pink)}
+.policy-box{background:var(--amber-light);border:1px solid rgba(186,117,23,.2);border-radius:12px;padding:12px 14px;font-size:12px;color:var(--amber);display:flex;align-items:flex-start;gap:8px;line-height:1.6;margin-bottom:14px}
+
+/* BUTTONS */
+.btn-main{width:100%;padding:16px;background:linear-gradient(135deg,var(--pink),var(--pink-dark));color:#fff;border:none;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .15s;font-family:inherit}
+.btn-main:hover{opacity:.92}.btn-main:active{transform:scale(.98);opacity:.9}
+.btn-main:disabled{opacity:.45;cursor:not-allowed}
+.btn-secondary{width:100%;padding:14px;background:var(--surface);color:var(--text2);border:2px solid var(--border);border-radius:14px;font-size:15px;font-weight:600;cursor:pointer;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;transition:all .15s}
+.btn-secondary:hover{border-color:var(--pink);color:var(--pink)}
+
+/* SUCCESS */
+.success-wrap{text-align:center;padding:32px 16px}
+.success-icon{width:80px;height:80px;border-radius:50%;background:var(--teal-light);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:36px;color:var(--teal)}
+.success-title{font-size:22px;font-weight:800;margin-bottom:8px}
+.success-sub{font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:24px}
+
+/* HISTORY */
+.hist-empty{text-align:center;padding:48px 24px;color:var(--text3)}
+.hist-empty i{font-size:48px;display:block;margin-bottom:14px;opacity:.5}
+.hist-item{background:var(--surface);border-radius:14px;border:1px solid var(--border);padding:16px;margin-bottom:10px;position:relative}
+.hist-item.upcoming{border-left:4px solid var(--pink)}
+.hist-item.done{border-left:4px solid var(--teal)}
+.hist-item.cancelled{border-left:4px solid var(--text3);opacity:.6}
+.hist-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.hist-service{font-size:15px;font-weight:700}
+.hist-date{font-size:12px;color:var(--text2);margin-top:2px;display:flex;align-items:center;gap:4px}
+.hist-price{font-size:16px;font-weight:800;color:var(--pink)}
+.hist-footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.badge{font-size:10px;padding:3px 10px;border-radius:20px;font-weight:700}
+.badge-pend{background:var(--amber-light);color:var(--amber)}
+.badge-conf{background:var(--teal-light);color:var(--teal)}
+.badge-done{background:#EEF2FF;color:#4338CA}
+.badge-canc{background:var(--coral-light);color:var(--coral)}
+.btn-cancel-sm{font-size:12px;color:var(--coral);background:none;border:1px solid var(--coral);border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:600}
+.btn-cancel-sm:hover{background:var(--coral-light)}
+
+/* PROFILE */
+.profile-av-wrap{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--pink-dark));display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#fff;margin:0 auto 12px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.stat-box{background:var(--surface);border-radius:12px;padding:12px;text-align:center;border:1px solid var(--border)}
+.stat-num{font-size:22px;font-weight:800}
+.stat-lbl{font-size:10px;color:var(--text2);margin-top:3px}
+.p-card{background:var(--surface);border-radius:14px;border:1px solid var(--border);padding:14px}
+.p-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border);font-size:13px}
+.p-row:last-child{border-bottom:none}
+.p-label{color:var(--text2);display:flex;align-items:center;gap:6px}
+
+/* LOGIN CARD */
+.login-card{background:var(--surface);border-radius:16px;border:1px solid var(--border);padding:24px;text-align:center}
+.login-card h3{font-size:17px;font-weight:700;margin-bottom:8px}
+.login-card p{font-size:13px;color:var(--text2);margin-bottom:20px;line-height:1.6}
+
+/* NOTIF */
+.notif{position:fixed;top:max(16px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--teal);color:#fff;padding:12px 20px;border-radius:12px;font-size:13px;font-weight:600;z-index:9999;opacity:0;pointer-events:none;transition:opacity .3s;max-width:calc(100vw - 32px);text-align:center;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+.notif.show{opacity:1}
+.notif.err{background:var(--coral)}
+
+/* LOADING */
+.loading-overlay{position:fixed;inset:0;background:rgba(255,255,255,.85);z-index:9998;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.spinner{width:40px;height:40px;border:3px solid var(--pink-mid);border-top-color:var(--pink);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media(max-width:440px){.app{max-width:100%;box-shadow:none}}
+  /* Prevent double-tap zoom */
+  button,a,[onclick]{touch-action:manipulation}
+  /* Better tap highlight */
+  .svc-card,.time-btn,.cal-day,.nav-tab{-webkit-tap-highlight-color:rgba(232,69,122,.1)}
+  /* Smooth scroll for content */
+  .content,.section{scroll-behavior:smooth}
+  /* Prevent text selection on UI elements */
+  .nav-bottom,.studio-header,.step-progress{-webkit-user-select:none;user-select:none}
+  /* Input appearance fix for iOS */
+  input,select,textarea{-webkit-appearance:none;appearance:none;border-radius:12px}
+  /* Active states for touch */
+  .btn-secondary:active{transform:scale(.98)}
+  .btn-back:active{color:var(--pink)}
+  .cal-btn:active{background:var(--pink-light)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="studio-header">
+    <div class="studio-av" id="studio-av">💅</div>
+    <div class="studio-brand">Rosa Choque</div>
+    <div class="studio-name" id="studio-name">Agendamento Online</div>
+    <div class="studio-pro-name" id="studio-pro-name">Carregando...</div>
+    <div class="studio-badges">
+      <span class="hbadge"><i class="ti ti-star"></i> <span id="studio-rating">4,9</span></span>
+      <span class="hbadge"><i class="ti ti-clock"></i> 08h – 19h</span>
+      <span class="hbadge" id="svc-count-badge"><i class="ti ti-scissors"></i> Serviços</span>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav-bottom" id="main-nav">
+    <button class="nav-tab active" onclick="showSection('agendar',this)" data-sec="agendar">
+      <i class="ti ti-calendar-plus"></i>Agendar
+    </button>
+    <button class="nav-tab" onclick="showSection('historico',this)" data-sec="historico">
+      <i class="ti ti-history"></i>Histórico
+    </button>
+    <button class="nav-tab" onclick="showSection('perfil',this)" data-sec="perfil">
+      <i class="ti ti-user"></i>Meu perfil
+    </button>
+  </nav>
+
+  <div class="content" id="main-content">
+
+
+
+    <!-- AGENDAMENTO SECTIONS -->
+    <div class="section active" id="sec-agendar">
+
+      <!-- STEP 1: SERVIÇO -->
+      <div class="step active" id="step1">
+        <div class="step-progress">
+          <div class="step-dot active"></div><div class="step-dot"></div>
+          <div class="step-dot"></div><div class="step-dot"></div>
+        </div>
+        <div class="step-header">
+          <div class="step-title">Escolha o serviço</div>
+        </div>
+        <div class="step-sub">Selecione o que você quer fazer hoje</div>
+        <div id="services-container"></div>
+        <button class="btn-main" id="btn-s1" disabled onclick="goStep(2)">
+          <i class="ti ti-arrow-right"></i> Continuar
+        </button>
+      </div>
+
+      <!-- STEP 2: DATA -->
+      <div class="step" id="step2">
+        <button class="btn-back" onclick="goStep(1)"><i class="ti ti-arrow-left"></i> Voltar</button>
+        <div class="step-progress">
+          <div class="step-dot done"></div><div class="step-dot active"></div>
+          <div class="step-dot"></div><div class="step-dot"></div>
+        </div>
+        <div class="step-header">
+          <div class="step-title">Escolha a data</div>
+        </div>
+        <div class="step-sub" id="step2-svc-label">Serviço selecionado</div>
+        <div class="cal-wrap">
+          <div class="cal-header">
+            <button class="cal-btn" onclick="changeCalMonth(-1)"><i class="ti ti-chevron-left"></i></button>
+            <span class="cal-month-label" id="cal-label">Maio 2026</span>
+            <button class="cal-btn" onclick="changeCalMonth(1)"><i class="ti ti-chevron-right"></i></button>
+          </div>
+          <div class="cal-grid" id="cal-grid">
+            <div class="cal-day-hdr">Dom</div><div class="cal-day-hdr">Seg</div>
+            <div class="cal-day-hdr">Ter</div><div class="cal-day-hdr">Qua</div>
+            <div class="cal-day-hdr">Qui</div><div class="cal-day-hdr">Sex</div>
+            <div class="cal-day-hdr">Sáb</div>
+          </div>
+          <div class="cal-legend">
+            <span><div class="dot" style="background:var(--amber)"></div> Horários parcialmente ocupados</span>
+            <span><div class="dot" style="background:var(--pink)"></div> Data selecionada</span>
+          </div>
+        </div>
+        <button class="btn-main" id="btn-s2" disabled onclick="goStep(3)">
+          <i class="ti ti-arrow-right"></i> Ver horários disponíveis
+        </button>
+      </div>
+
+      <!-- STEP 3: HORÁRIO -->
+      <div class="step" id="step3">
+        <button class="btn-back" onclick="goStep(2)"><i class="ti ti-arrow-left"></i> Voltar</button>
+        <div class="step-progress">
+          <div class="step-dot done"></div><div class="step-dot done"></div>
+          <div class="step-dot active"></div><div class="step-dot"></div>
+        </div>
+        <div class="step-title" style="margin-bottom:4px">Escolha o horário</div>
+        <div class="step-sub" id="step3-date-label">Data selecionada</div>
+        <div id="times-container"></div>
+        <button class="btn-main" id="btn-s3" disabled onclick="goStep(4)">
+          <i class="ti ti-arrow-right"></i> Continuar
+        </button>
+      </div>
+
+      <!-- STEP 4: SEUS DADOS -->
+      <div class="step" id="step4">
+        <button class="btn-back" onclick="goStep(3)"><i class="ti ti-arrow-left"></i> Voltar</button>
+        <div class="step-progress">
+          <div class="step-dot done"></div><div class="step-dot done"></div>
+          <div class="step-dot done"></div><div class="step-dot active"></div>
+        </div>
+        <div class="step-title" style="margin-bottom:4px">Seus dados</div>
+        <div class="step-sub">Informe seus dados para confirmar o agendamento</div>
+
+        <div class="form-field">
+          <label class="form-label">Nome completo</label>
+          <input type="text" class="form-input" id="inp-name" placeholder="Ex: Ana Lima" autocomplete="name" inputmode="text"/>
+        </div>
+        <div class="form-field">
+          <label class="form-label">WhatsApp (com DDD)</label>
+          <input type="tel" class="form-input" id="inp-phone" placeholder="(21) 99999-8888" autocomplete="tel" inputmode="tel"/>
+        </div>
+
+        <!-- RESUMO INLINE -->
+        <div class="summary-card">
+          <div class="summary-header">
+            <i class="ti ti-calendar-check"></i>
+            <div class="summary-header-title">Resumo do agendamento</div>
+          </div>
+          <div class="summary-row"><span class="summary-label">Serviço</span><span class="summary-val" id="sum-svc">—</span></div>
+          <div class="summary-row"><span class="summary-label">Data</span><span class="summary-val" id="sum-date">—</span></div>
+          <div class="summary-row"><span class="summary-label">Horário</span><span class="summary-val" id="sum-time">—</span></div>
+          <div class="summary-row"><span class="summary-label">Duração</span><span class="summary-val" id="sum-dur">—</span></div>
+          <div class="summary-total-row">
+            <span>Total</span>
+            <span class="summary-total-price" id="sum-price">—</span>
+          </div>
+        </div>
+
+        <div class="policy-box">
+          <i class="ti ti-info-circle" style="flex-shrink:0;margin-top:1px"></i>
+          <span>Pagamento na hora do atendimento. Cancelamentos devem ser feitos com pelo menos 2 horas de antecedência.</span>
+        </div>
+
+        <button class="btn-main" onclick="confirmarAgendamento()">
+          <i class="ti ti-check"></i> Confirmar agendamento
+        </button>
+      </div>
+
+      <!-- STEP 5: SUCESSO -->
+      <div class="step" id="step5">
+        <div class="success-wrap">
+          <div class="success-icon"><i class="ti ti-check"></i></div>
+          <h2 class="success-title">Agendado! 🎉</h2>
+          <p class="success-sub">Seu horário foi reservado com sucesso. Aguarde a confirmação da profissional pelo WhatsApp.</p>
+
+          <div class="summary-card" style="text-align:left;margin-bottom:14px">
+            <div class="summary-header">
+              <i class="ti ti-calendar-check"></i>
+              <div class="summary-header-title">Seu agendamento</div>
+            </div>
+            <div class="summary-row"><span class="summary-label">Serviço</span><span class="summary-val" id="ok-svc">—</span></div>
+            <div class="summary-row"><span class="summary-label">Data</span><span class="summary-val" id="ok-date">—</span></div>
+            <div class="summary-row"><span class="summary-label">Horário</span><span class="summary-val" id="ok-time">—</span></div>
+            <div class="summary-row"><span class="summary-label">Profissional</span><span class="summary-val" id="ok-pro">—</span></div>
+            <div class="summary-total-row">
+              <span>Total</span>
+              <span class="summary-total-price" id="ok-price">—</span>
+            </div>
+          </div>
+
+          <button class="btn-secondary" onclick="novoAgen()">
+            <i class="ti ti-calendar-plus"></i> Fazer outro agendamento
+          </button>
+          <button class="btn-secondary" onclick="showSection('historico',null)" style="margin-top:8px">
+            <i class="ti ti-history"></i> Ver meus agendamentos
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /sec-agendar -->
+
+    <!-- HISTÓRICO -->
+    <div class="section" id="sec-historico">
+      <h2 style="font-size:16px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px">
+        <i class="ti ti-history" style="color:var(--pink)"></i> Meus agendamentos
+      </h2>
+      <div id="hist-list"></div>
+    </div>
+
+    <!-- PERFIL -->
+    <div class="section" id="sec-perfil">
+      <div id="perfil-content"></div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /app -->
+
+<div class="notif" id="notif"></div>
+<div style="text-align:center;padding:12px;font-size:10px;color:rgba(0,0,0,.2);background:var(--surface)">
+  Rosa Choque · ID: <span id="debug-id"></span>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// SHARED DATA LAYER — mesma chave do app da profissional
+// ═══════════════════════════════════════════════════════════════
+// Read studioId from URL: rosa_choque_CLIENTE.html?id=abc123
+const _urlParams = new URLSearchParams(window.location.search);
+const STUDIO_ID  = _urlParams.get('id') || 'demo';
+
+// Each manicure has an isolated data key — no data mixing between professionals
+const SHARED_KEY = 'rc_data_' + STUDIO_ID;
+const CLIENT_KEY = 'rosachoque_client_' + STUDIO_ID;
+
+console.log('[Rosa Choque] Studio ID:', STUDIO_ID, '| Data key:', SHARED_KEY, '| URL:', window.location.href);
+
+// ── state ────────────────────────────────────────────────────
+let shared        = null;
+let clientSession = null; // { name, phone }
+let sel = { service: null, date: null, time: null };
+let calYear  = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+
+const ALL_SLOTS = [
+  '08:00','08:30','09:00','09:30','10:00','10:30',
+  '11:00','11:30','13:00','13:30','14:00','14:30',
+  '15:00','15:30','16:00','16:30','17:00','17:30',
+  '18:00','18:30'
+];
+const MONTHS_PT  = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const MONTHS_SH  = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const DAYS_PT    = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+
+// ── storage helpers ──────────────────────────────────────────
+function loadShared() {
+  try {
+    const raw = localStorage.getItem(SHARED_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return null;
+    if (!Array.isArray(parsed.services)) parsed.services = [];
+    if (!Array.isArray(parsed.appts))    parsed.appts    = [];
+    if (!Array.isArray(parsed.clients))  parsed.clients  = [];
+    if (!parsed.studio)                  parsed.studio   = {};
+    return parsed;
+  } catch(e) { return null; }
+}
+
+function saveShared(data) {
+  try { localStorage.setItem(SHARED_KEY, JSON.stringify(data)); return true; }
+  catch(e) { return false; }
+}
+
+function loadSession() {
+  try { return JSON.parse(localStorage.getItem(CLIENT_KEY)) || null; } catch(e) { return null; }
+}
+
+function saveSession(s) {
+  try { localStorage.setItem(CLIENT_KEY, JSON.stringify(s)); } catch(e) {}
+}
+
+// ── init ─────────────────────────────────────────────────────
+function showInvalidLink() {
+  // Hide app, show invalid link screen
+  document.querySelector('.app').innerHTML = `
+    <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;background:linear-gradient(135deg,#FFF0F5,#F7F5F2)">
+      <div style="font-size:64px;margin-bottom:20px">💅</div>
+      <div style="font-size:13px;font-weight:700;color:#E8457A;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Rosa Choque</div>
+      <h1 style="font-size:22px;font-weight:800;color:#1A1A1A;margin-bottom:10px">Link de agendamento inválido</h1>
+      <p style="font-size:14px;color:#6B6862;line-height:1.7;max-width:300px;margin-bottom:24px">
+        Este link não está associado a nenhuma profissional cadastrada.<br><br>
+        Peça à sua manicure o link correto de agendamento.
+      </p>
+      <div style="background:#FFF0F5;border:1px solid rgba(232,69,122,.2);border-radius:14px;padding:16px;max-width:300px;width:100%;text-align:left;font-size:13px;color:#6B6862">
+        <strong style="color:#E8457A">💡 Como funciona:</strong><br><br>
+        Cada manicure tem um link único no formato:<br>
+        <code style="background:rgba(232,69,122,.1);padding:2px 6px;border-radius:4px;font-size:12px">app-rosa-choque-cliente.vercel.app/?id=SeuCódigo</code><br><br>
+        Solicite o link correto diretamente com sua manicure.
+      </div>
+    </div>`;
+}
+
+function init() {
+  // Block ONLY if URL has no ?id= and no local data exists
+  if (STUDIO_ID === 'demo') {
+    const raw = localStorage.getItem(SHARED_KEY);
+    if (!raw) { showInvalidLink(); return; }
+  }
+
+  shared        = loadShared();
+  clientSession = loadSession();
+
+  // Show studioId in footer
+  const dbg = document.getElementById('debug-id');
+  if (dbg) dbg.textContent = STUDIO_ID;
+
+  // Always open the app — never block the client
+  renderHeader();
+  renderServices();
+  renderHistorico();
+  renderPerfil();
+}
+
+
+// ── header ───────────────────────────────────────────────────
+function renderHeader() {
+  if (!shared) return;
+  const s = shared.studio || {};
+  const company = s.company || 'Nail Studio';
+  const name    = s.name    || '';
+  const city    = s.city    || '';
+  document.getElementById('studio-name').textContent = company;
+  document.getElementById('studio-pro-name').textContent = name + (city ? ' · ' + city : '');
+  // Update page title
+  document.title = company + ' — Agendamento Online | Rosa Choque';
+  if (name) {
+    const av = document.getElementById('studio-av');
+    av.textContent = '';
+    av.style.fontSize = '18px';
+    av.style.fontWeight = '800';
+    av.textContent = getInitials(name);
+  }
+  const cnt = shared.services ? shared.services.length : 0;
+  document.getElementById('svc-count-badge').innerHTML = `<i class="ti ti-scissors"></i> ${cnt} serviço${cnt!==1?'s':''}`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// STEP 1 — SERVIÇOS
+// ═══════════════════════════════════════════════════════════════
+function renderServices() {
+  shared = loadShared();
+  const container = document.getElementById('services-container');
+
+  if (!shared || !shared.services || shared.services.length === 0) {
+    container.innerHTML = `
+      <div style="text-align:center;padding:40px 20px">
+        <div style="font-size:56px;margin-bottom:16px">💅</div>
+        <div style="font-size:17px;font-weight:700;margin-bottom:8px;color:var(--text)">Serviços em breve!</div>
+        <div style="font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:20px">A profissional está finalizando o cadastro dos serviços. Volte em instantes!</div>
+        <button onclick="init()" style="background:var(--pink);color:#fff;border:none;padding:12px 28px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px"><i class="ti ti-refresh"></i> Atualizar</button>
+      </div>`;
+    // Auto-retry every 15s
+    clearTimeout(window._retryTimer);
+    window._retryTimer = setTimeout(init, 15000);
+    return;
+  }
+  clearTimeout(window._retryTimer);
+
+  container.innerHTML = `<div class="svc-grid">` +
+    shared.services.map(s => {
+      const isSelected = sel.service && sel.service.id === s.id;
+      return `<div class="svc-card ${isSelected?'selected':''}" onclick="selectService('${esc(s.id)}',this)" data-id="${esc(s.id)}">
+        <div class="svc-card-icon">${s.icon || '💅'}</div>
+        <div class="svc-card-body">
+          <div class="svc-card-name">${esc(s.name)}</div>
+          <div class="svc-card-dur"><i class="ti ti-clock"></i> ${esc(s.dur)}</div>
+          ${s.desc ? `<div class="svc-card-desc">${esc(s.desc)}</div>` : ''}
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0">
+          <div class="svc-card-price">R$ ${Number(s.price).toFixed(2).replace('.',',')}</div>
+          <div class="svc-check"><i class="ti ti-check" style="font-size:14px;${isSelected?'':'display:none'}"></i></div>
+        </div>
+      </div>`;
+    }).join('') + `</div>`;
+}
+
+function selectService(id, el) {
+  shared = loadShared();
+  const svc = (shared && shared.services || []).find(s => s.id === id);
+  if (!svc) return;
+  sel.service = svc;
+  sel.date    = null;
+  sel.time    = null;
+
+  document.querySelectorAll('.svc-card').forEach(c => {
+    c.classList.remove('selected');
+    const chk = c.querySelector('.svc-check i');
+    if (chk) chk.style.display = 'none';
+  });
+  el.classList.add('selected');
+  const chk = el.querySelector('.svc-check i');
+  if (chk) chk.style.display = '';
+
+  const btn = document.getElementById('btn-s1');
+  btn.disabled = false;
+  btn.innerHTML = `<i class="ti ti-arrow-right"></i> Continuar com ${esc(svc.name)}`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// STEP 2 — CALENDÁRIO
+// ═══════════════════════════════════════════════════════════════
+function renderCal() {
+  shared = loadShared();
+  document.getElementById('cal-label').textContent = MONTHS_PT[calMonth] + ' ' + calYear;
+  document.getElementById('step2-svc-label').textContent =
+    sel.service ? `💅 ${sel.service.name} — R$ ${Number(sel.service.price).toFixed(2).replace('.',',')}` : '';
+
+  const grid = document.getElementById('cal-grid');
+  // Remove previous day cells
+  [...grid.querySelectorAll('.cal-day')].forEach(d => d.remove());
+
+  const firstDow = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const today = new Date(); today.setHours(0,0,0,0);
+
+  // Build busy date map from appts
+  const busyDates = new Set(
+    (shared && shared.appts || [])
+      .filter(a => a.status !== 'cancelado')
+      .map(a => a.date)
+  );
+
+  // Empty cells before 1st
+  for (let i = 0; i < firstDow; i++) {
+    const el = document.createElement('div');
+    el.className = 'cal-day disabled';
+    grid.appendChild(el);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dt = new Date(calYear, calMonth, d);
+    dt.setHours(0,0,0,0);
+    const key = dateStr(dt);
+    const isPast   = dt < today;
+    const isSun    = dt.getDay() === 0;
+    const isToday  = dt.getTime() === today.getTime();
+    const isBusy   = busyDates.has(key);
+    const isSelected = sel.date && dateStr(sel.date) === key;
+
+    const el = document.createElement('div');
+    el.textContent = d;
+    el.className = 'cal-day'
+      + (isPast || isSun ? ' disabled' : '')
+      + (isToday          ? ' today'    : '')
+      + (isBusy && !isPast ? ' busy'   : '')
+      + (isSelected        ? ' selected': '');
+
+    if (!isPast && !isSun) {
+      el.onclick = () => {
+        sel.date = new Date(calYear, calMonth, d);
+        sel.time = null;
+        document.querySelectorAll('.cal-day').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+        const btn = document.getElementById('btn-s2');
+        btn.disabled = false;
+        btn.innerHTML = `<i class="ti ti-arrow-right"></i> Ver horários de ${d} de ${MONTHS_SH[calMonth]}`;
+      };
+    }
+    grid.appendChild(el);
+  }
+}
+
+function changeCalMonth(dir) {
+  calMonth += dir;
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  if (calMonth < 0)  { calMonth = 11; calYear--; }
+  renderCal();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// STEP 3 — HORÁRIOS
+// ═══════════════════════════════════════════════════════════════
+function renderTimes() {
+  shared = loadShared();
+  if (!sel.date) return;
+
+  const key = dateStr(sel.date);
+  const d   = sel.date;
+
+  document.getElementById('step3-date-label').textContent =
+    `📅 ${d.getDate()} de ${MONTHS_SH[d.getMonth()]} de ${d.getFullYear()}`;
+
+  // Horários já ocupados nesse dia
+  const takenSet = new Set(
+    (shared && shared.appts || [])
+      .filter(a => a.date === key && a.status !== 'cancelado')
+      .map(a => a.time)
+  );
+
+  const available = ALL_SLOTS.filter(t => !takenSet.has(t));
+  const container = document.getElementById('times-container');
+
+  if (available.length === 0) {
+    container.innerHTML = `
+      <div class="no-times">
+        <i class="ti ti-calendar-off"></i>
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px">Dia lotado!</div>
+        <div style="font-size:13px;color:var(--text2)">Todos os horários deste dia já estão ocupados. Escolha outra data.</div>
+        <button onclick="goStep(2)" class="btn-secondary" style="margin-top:16px;width:auto;padding:10px 20px;font-size:13px"><i class="ti ti-calendar"></i> Escolher outra data</button>
+      </div>`;
+    return;
+  }
+
+  // Group morning / afternoon / evening
+  const morning   = ALL_SLOTS.filter(t => t < '12:00');
+  const afternoon = ALL_SLOTS.filter(t => t >= '12:00' && t < '17:00');
+  const evening   = ALL_SLOTS.filter(t => t >= '17:00');
+
+  const renderGroup = (label, slots) => {
+    const hasAny = slots.some(t => !takenSet.has(t));
+    if (!hasAny) return '';
+    return `<div class="time-section-label">${label}</div>
+    <div class="time-grid">
+      ${slots.map(t => {
+        const taken    = takenSet.has(t);
+        const selected = sel.time === t;
+        return `<button class="time-btn ${taken?'taken':''} ${selected&&!taken?'selected':''}"
+          ${taken?'disabled':''}
+          onclick="selectTime('${t}',this)">${t}</button>`;
+      }).join('')}
+    </div>`;
+  };
+
+  container.innerHTML =
+    renderGroup('🌅 Manhã', morning) +
+    renderGroup('☀️ Tarde', afternoon) +
+    renderGroup('🌆 Noite', evening);
+}
+
+function selectTime(t, el) {
+  sel.time = t;
+  document.querySelectorAll('.time-btn:not(.taken)').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  const btn = document.getElementById('btn-s3');
+  btn.disabled = false;
+  btn.innerHTML = `<i class="ti ti-arrow-right"></i> Confirmar horário das ${t}`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// STEP 4 — DADOS DO CLIENTE
+// ═══════════════════════════════════════════════════════════════
+function fillSummary() {
+  shared = loadShared();
+  const d = sel.date;
+  const dateLabel = d ? `${d.getDate()} de ${MONTHS_SH[d.getMonth()]} de ${d.getFullYear()}` : '—';
+  document.getElementById('sum-svc').textContent   = sel.service ? sel.service.name : '—';
+  document.getElementById('sum-date').textContent  = dateLabel;
+  document.getElementById('sum-time').textContent  = sel.time || '—';
+  document.getElementById('sum-dur').textContent   = sel.service ? sel.service.dur : '—';
+  document.getElementById('sum-price').textContent = sel.service ? 'R$ ' + Number(sel.service.price).toFixed(2).replace('.',',') : '—';
+
+  // Pre-fill name/phone if returning client
+  if (clientSession) {
+    const nameEl  = document.getElementById('inp-name');
+    const phoneEl = document.getElementById('inp-phone');
+    if (nameEl  && !nameEl.value)  nameEl.value  = clientSession.name  || '';
+    if (phoneEl && !phoneEl.value) phoneEl.value = clientSession.phone || '';
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// CONFIRM BOOKING
+// ═══════════════════════════════════════════════════════════════
+function confirmarAgendamento() {
+  const name  = (document.getElementById('inp-name')  || {}).value.trim();
+  const phone = (document.getElementById('inp-phone') || {}).value.trim();
+
+  if (!name)        { showNotif('Por favor, informe seu nome.', 1); return; }
+  if (!phone)       { showNotif('Por favor, informe seu WhatsApp.', 1); return; }
+  if (!sel.service) { showNotif('Selecione um serviço.', 1); return; }
+  if (!sel.date)    { showNotif('Selecione uma data.', 1); return; }
+  if (!sel.time)    { showNotif('Selecione um horário.', 1); return; }
+
+  // Reload shared to get fresh data before writing
+  shared = loadShared();
+  if (!shared) shared = { services:[], appts:[], clients:[], studio:{} };
+
+  // Double-check time is still available
+  const key = dateStr(sel.date);
+  const alreadyTaken = (shared.appts || []).some(
+    a => a.date === key && a.time === sel.time && a.status !== 'cancelado'
+  );
+  if (alreadyTaken) {
+    showNotif('⚠️ Este horário acabou de ser ocupado! Escolha outro.', 1);
+    sel.time = null;
+    goStep(3);
+    return;
+  }
+
+  // Save client session
+  clientSession = { name, phone };
+  saveSession(clientSession);
+
+  // Create appointment
+  const appt = {
+    id:          uid(),
+    clientName:  name,
+    clientPhone: phone,
+    serviceName: sel.service.name,
+    serviceId:   sel.service.id,
+    price:       sel.service.price,
+    date:        key,
+    time:        sel.time,
+    status:      'pendente',
+    source:      'client',
+    createdAt:   Date.now()
+  };
+
+  shared.appts.push(appt);
+
+  // Add to clients list if new
+  const norm = s => (s||'').trim().toLowerCase();
+  const exists = (shared.clients || []).some(c => norm(c.nome) === norm(name));
+  if (!exists) shared.clients.push({ nome: name, phone });
+
+  const saved = saveShared(shared);
+  if (!saved) { showNotif('Erro ao salvar. Tente novamente.', 1); return; }
+
+  // Fill success screen
+  const d = sel.date;
+  const dateLabel = `${d.getDate()} de ${MONTHS_SH[d.getMonth()]} de ${d.getFullYear()}`;
+  const proName = (shared.studio && shared.studio.name) || 'Profissional';
+  document.getElementById('ok-svc').textContent   = sel.service.name;
+  document.getElementById('ok-date').textContent  = dateLabel;
+  document.getElementById('ok-time').textContent  = sel.time;
+  document.getElementById('ok-pro').textContent   = proName;
+  document.getElementById('ok-price').textContent = 'R$ ' + Number(sel.service.price).toFixed(2).replace('.',',');
+
+  goStep(5);
+  showNotif('✨ Agendamento confirmado!');
+  renderHistorico();
+  renderPerfil();
+}
+
+function novoAgen() {
+  sel = { service: null, date: null, time: null };
+  renderServices();
+  const btn = document.getElementById('btn-s1');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="ti ti-arrow-right"></i> Continuar';
+  goStep(1);
+  showSection('agendar', document.querySelector('[data-sec="agendar"]'));
+}
+
+// ═══════════════════════════════════════════════════════════════
+// STEP NAVIGATION
+// ═══════════════════════════════════════════════════════════════
+function goStep(n) {
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  const step = document.getElementById('step' + n);
+  if (!step) return;
+  step.classList.add('active');
+  window.scrollTo({top:0,behavior:"instant"});
+
+  if (n === 2) renderCal();
+  if (n === 3) renderTimes();
+  if (n === 4) fillSummary();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// HISTÓRICO
+// ═══════════════════════════════════════════════════════════════
+function renderHistorico() {
+  shared = loadShared();
+  const list = document.getElementById('hist-list');
+  if (!list) return;
+
+  // Needs login
+  if (!clientSession || !clientSession.name) {
+    list.innerHTML = renderLoginCard('hist');
+    return;
+  }
+
+  const norm = s => (s||'').trim().toLowerCase();
+  const myAppts = (shared && shared.appts || [])
+    .filter(a => norm(a.clientName) === norm(clientSession.name))
+    .sort((a,b) => (b.date+b.time).localeCompare(a.date+a.time));
+
+  if (myAppts.length === 0) {
+    list.innerHTML = `
+      <div class="hist-empty">
+        <i class="ti ti-calendar-off"></i>
+        <div style="font-size:15px;font-weight:600;color:var(--text2);margin-bottom:6px">Nenhum agendamento ainda</div>
+        <div style="font-size:13px">Faça seu primeiro agendamento agora!</div>
+        <button onclick="showSection('agendar',null)" class="btn-main" style="width:auto;padding:12px 24px;margin-top:16px;font-size:14px">
+          <i class="ti ti-calendar-plus"></i> Agendar agora
+        </button>
+      </div>`;
+    return;
+  }
+
+  const today = dateStr(new Date());
+  const stCls   = { pendente:'badge-pend', confirmado:'badge-conf', concluido:'badge-done', cancelado:'badge-canc' };
+  const stLabel = { pendente:'Pendente', confirmado:'Confirmado', concluido:'Concluído', cancelado:'Cancelado' };
+
+  list.innerHTML = myAppts.map(a => {
+    const isUpcoming = a.date >= today && a.status !== 'cancelado';
+    const isDone     = a.status === 'concluido';
+    const isCancelled = a.status === 'cancelado';
+    const cls = isUpcoming ? 'upcoming' : isDone ? 'done' : isCancelled ? 'cancelled' : '';
+    const proName = (shared.studio && shared.studio.name) || 'Profissional';
+    return `
+      <div class="hist-item ${cls}">
+        <div class="hist-top">
+          <div>
+            <div class="hist-service">${esc(a.serviceName)}</div>
+            <div class="hist-date"><i class="ti ti-calendar"></i> ${fmtDate(a.date)} às ${a.time}</div>
+            <div class="hist-date" style="margin-top:2px"><i class="ti ti-user"></i> ${esc(proName)}</div>
+          </div>
+          <div class="hist-price">R$ ${Number(a.price||0).toFixed(2).replace('.',',')}</div>
+        </div>
+        <div class="hist-footer">
+          <span class="badge ${stCls[a.status]||''}">${stLabel[a.status]||a.status}</span>
+          ${a.status === 'pendente'
+            ? `<button class="btn-cancel-sm" onclick="cancelarAppt('${a.id}')">Cancelar</button>`
+            : a.status === 'concluido'
+            ? `<span style="font-size:12px;color:var(--teal)">✓ Concluído</span>`
+            : ''}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function cancelarAppt(id) {
+  shared = loadShared();
+  const appt = (shared && shared.appts || []).find(a => a.id === id);
+  if (!appt) return;
+  if (!confirm(`Cancelar "${appt.serviceName}" em ${fmtDate(appt.date)} às ${appt.time}?`)) return;
+  appt.status = 'cancelado';
+  saveShared(shared);
+  renderHistorico();
+  renderPerfil();
+  showNotif('Agendamento cancelado.');
+}
+
+function renderLoginCard(ctx) {
+  return `
+    <div class="login-card">
+      <div style="font-size:36px;margin-bottom:12px">👋</div>
+      <h3>Identifique-se</h3>
+      <p>Use o mesmo nome e WhatsApp que você usa nos agendamentos para ver seu histórico.</p>
+      <div class="form-field" style="text-align:left">
+        <label class="form-label">Seu nome</label>
+        <input type="text" class="form-input" id="${ctx}-name-in" placeholder="Ex: Ana Lima" autocomplete="name" inputmode="text"/>
+      </div>
+      <div class="form-field" style="text-align:left">
+        <label class="form-label">Seu WhatsApp</label>
+        <input type="tel" class="form-input" id="${ctx}-phone-in" placeholder="(21) 99999-8888" autocomplete="tel" inputmode="tel"/>
+      </div>
+      <button class="btn-main" onclick="loginClient('${ctx}')">
+        <i class="ti ti-login"></i> Entrar
+      </button>
+    </div>`;
+}
+
+function loginClient(ctx) {
+  const name  = (document.getElementById(ctx+'-name-in')  || {}).value.trim();
+  const phone = (document.getElementById(ctx+'-phone-in') || {}).value.trim();
+  if (!name) { showNotif('Informe seu nome.', 1); return; }
+  clientSession = { name, phone };
+  saveSession(clientSession);
+  renderHistorico();
+  renderPerfil();
+  showNotif('Bem-vinda de volta! 👋');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// PERFIL
+// ═══════════════════════════════════════════════════════════════
+function renderPerfil() {
+  shared = loadShared();
+  const container = document.getElementById('perfil-content');
+  if (!container) return;
+
+  if (!clientSession || !clientSession.name) {
+    container.innerHTML = renderLoginCard('perf');
+    return;
+  }
+
+  const name = clientSession.name;
+  const norm = s => (s||'').trim().toLowerCase();
+  const myAppts = (shared && shared.appts || []).filter(a => norm(a.clientName) === norm(name));
+  const done    = myAppts.filter(a => a.status === 'concluido');
+  const total   = done.reduce((s,a) => s+(a.price||0), 0);
+  const today   = dateStr(new Date());
+  const cat     = done.length >= 5 ? '👑 VIP' : done.length >= 2 ? '⭐ Regular' : '🌟 Novo';
+  const catColor= done.length >= 5 ? 'var(--purple)' : done.length >= 2 ? 'var(--teal)' : 'var(--amber)';
+
+  const next = myAppts.filter(a => a.date >= today && a.status !== 'cancelado')
+    .sort((a,b) => (a.date+a.time).localeCompare(b.date+b.time))[0];
+
+  const favCounts = {};
+  done.forEach(a => { favCounts[a.serviceName] = (favCounts[a.serviceName]||0)+1; });
+  const fav = Object.entries(favCounts).sort((a,b)=>b[1]-a[1])[0];
+
+  container.innerHTML = `
+    <div style="text-align:center;margin-bottom:20px">
+      <div class="profile-av-wrap">${getInitials(name)}</div>
+      <div style="font-size:20px;font-weight:800;margin-bottom:4px">${esc(name)}</div>
+      <div style="font-size:13px;color:var(--text2)">${esc(clientSession.phone||'')}</div>
+      <div style="margin-top:8px;display:inline-block;background:var(--pink-light);color:var(--pink);font-size:12px;font-weight:700;padding:4px 14px;border-radius:20px">Cliente Rosa Choque</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" style="color:var(--pink)">${myAppts.filter(a=>a.status!=='cancelado').length}</div>
+        <div class="stat-lbl">Visitas</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" style="color:var(--teal);font-size:16px">R$${Number(total).toFixed(0)}</div>
+        <div class="stat-lbl">Total gasto</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" style="font-size:14px;color:${catColor}">${cat}</div>
+        <div class="stat-lbl">Categoria</div>
+      </div>
+    </div>
+
+    <div class="p-card" style="margin-bottom:14px">
+      <div class="p-row">
+        <span class="p-label"><i class="ti ti-user"></i> Nome</span>
+        <span style="font-weight:600">${esc(name)}</span>
+      </div>
+      <div class="p-row">
+        <span class="p-label"><i class="ti ti-phone"></i> WhatsApp</span>
+        <span>${esc(clientSession.phone||'—')}</span>
+      </div>
+      <div class="p-row">
+        <span class="p-label"><i class="ti ti-calendar-check"></i> Próximo</span>
+        <span style="font-size:12px">${next ? fmtDate(next.date)+' às '+next.time : 'Nenhum agendado'}</span>
+      </div>
+      <div class="p-row">
+        <span class="p-label"><i class="ti ti-heart"></i> Serviço favorito</span>
+        <span style="font-size:12px">${fav ? esc(fav[0]) : '—'}</span>
+      </div>
+    </div>
+
+    <button onclick="logoutClient()" class="btn-secondary" style="font-size:13px">
+      <i class="ti ti-logout"></i> Sair da conta
+    </button>
+  `;
+}
+
+function logoutClient() {
+  clientSession = null;
+  saveSession(null);
+  renderHistorico();
+  renderPerfil();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════════════
+function showSection(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+  const sec = document.getElementById('sec-' + id);
+  if (sec) sec.style.display = 'block';
+  if (el)  el.classList.add('active');
+  else {
+    const navBtn = document.querySelector(`[data-sec="${id}"]`);
+    if (navBtn) navBtn.classList.add('active');
+  }
+  window.scrollTo(0,0);
+  if (id === 'historico') renderHistorico();
+  if (id === 'perfil')    renderPerfil();
+  if (id === 'agendar')   renderServices();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════════════════════════
+function uid()       { return Math.random().toString(36).slice(2,10) + Date.now().toString(36); }
+function esc(s)      { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function dateStr(d)  { return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function fmtDate(s)  { if(!s)return'—'; const[y,m,d]=s.split('-'); return d+'/'+m+'/'+y; }
+function getInitials(n){ return (n||'').trim().split(' ').slice(0,2).map(w=>w[0]&&w[0].toUpperCase()||'').join(''); }
+
+function showNotif(msg, isErr) {
+  const n = document.getElementById('notif');
+  n.textContent = msg;
+  n.className = 'notif show' + (isErr ? ' err' : '');
+  clearTimeout(n._t);
+  n._t = setTimeout(() => n.classList.remove('show'), 3500);
+}
+
+// Poll for updates from pro app every 10s (services/studio changes)
+setInterval(() => {
+  const fresh = loadShared();
+  if (!fresh) return;
+  const oldSvcs = JSON.stringify((shared&&shared.services)||[]);
+  const newSvcs = JSON.stringify(fresh.services||[]);
+  const oldStudio = JSON.stringify((shared&&shared.studio)||{});
+  const newStudio = JSON.stringify(fresh.studio||{});
+  if (oldSvcs !== newSvcs || oldStudio !== newStudio) {
+    shared = fresh;
+    renderHeader();
+    renderServices();
+  }
+}, 10000);
+
+// ── boot ─────────────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>
